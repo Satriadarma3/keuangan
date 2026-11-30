@@ -1,0 +1,26 @@
+# Render.com Blueprint — Backend
+services:
+  - type: web
+    name: catatkeuangan-api
+    runtime: node
+    buildCommand: npm ci
+    startCommand: node server.js
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: catatkeuangan-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PORT
+        value: 8080
+      - key: SEED_DEMO
+        value: "true"
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: catatkeuangan-db
+    plan: free
+    databaseName: keuangan
+
