@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { login } from '../api/auth';
 import BackgroundPattern from '../components/BackgroundPattern';
 
@@ -138,9 +138,9 @@ export default function Login() {
 
           <p className="text-center text-sm text-muted">
             Belum punya akun?{' '}
-            <a href="#daftar" className="font-semibold text-brand-hover">
+            <Link to="/register" className="font-semibold text-brand-hover hover:underline">
               Daftar sekarang
-            </a>
+            </Link>
           </p>
         </form>
       </section>

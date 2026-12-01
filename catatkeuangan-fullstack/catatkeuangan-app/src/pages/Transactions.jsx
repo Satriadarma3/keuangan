@@ -12,7 +12,7 @@ import { getWallets } from '../api/wallets';
 const PAGE_SIZE = 20;
 
 export default function Transactions() {
-  const month = currentMonth();
+  const [month, setMonth] = useState(currentMonth);
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
@@ -35,7 +35,7 @@ export default function Transactions() {
   const txQ = useApi(
     () =>
       getTransactions({
-        month,
+        month: month || undefined,
         type: filterType === 'all' ? undefined : filterType,
         categoryId,
         walletId,
@@ -59,9 +59,48 @@ export default function Transactions() {
       <div className="relative">
         <BackgroundPattern />
         <main className="relative z-10 mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-16 pt-8 sm:px-6">
-          <div>
-            <h1 className="font-display text-3xl font-bold tracking-tight sm:text-[34px]">Transaksi</h1>
-            <p className="mt-1.5 text-[15px] text-muted">Semua catatan pemasukan dan pengeluaran {monthLabelId(month)}.</p>
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h1 className="font-display text-3xl font-bold tracking-tight sm:text-[34px]">Transaksi</h1>
+              <p className="mt-1.5 text-[15px] text-muted">
+                Semua catatan pemasukan dan pengeluaran {month ? monthLabelId(month) : 'semua bulan'}.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <input
+                type="month"
+                aria-label="Filter bulan"
+                value={month}
+                onChange={(e) => {
+                  setMonth(e.target.value);
+                  setPage(1);
+                }}
+                className="h-11 rounded-xl border border-inputBorder bg-white px-3 text-sm"
+              />
+              {month ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMonth('');
+                    setPage(1);
+                  }}
+                  className="h-11 rounded-xl border border-inputBorder bg-white px-3.5 text-sm font-medium text-brand-text hover:bg-soft"
+                >
+                  Semua bulan
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMonth(currentMonth());
+                    setPage(1);
+                  }}
+                  className="h-11 rounded-xl bg-soft px-3.5 text-sm font-semibold text-brand-dark"
+                >
+                  Bulan ini
+                </button>
+              )}
+            </div>
           </div>
 
           <section aria-label="Ringkasan bulan ini" className="grid grid-cols-1 gap-4 sm:grid-cols-3">

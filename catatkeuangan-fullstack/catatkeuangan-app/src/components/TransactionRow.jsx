@@ -14,7 +14,7 @@ export default function TransactionRow({ tx }) {
         </svg>
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-semibold text-ink">{tx.note}</span>
+        <span className="block truncate text-[15px] font-semibold text-ink">{tx.note || tx.categoryName}</span>
         <span className="block truncate text-xs text-muted">
           {tx.categoryName} · {tx.walletName} · {formatDateId(tx.date)}
         </span>
