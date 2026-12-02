@@ -1,0 +1,54 @@
+.pattern {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-image: radial-gradient(#ddd3f9 1.4px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 9999px;
+}
+
+.ringTopLg {
+  right: -13rem;
+  top: 2rem;
+  width: 520px;
+  height: 520px;
+  border: 1px solid #d5c9f7;
+}
+
+.ringTopSm {
+  right: -7rem;
+  top: 8rem;
+  width: 340px;
+  height: 340px;
+  border: 1px solid #d5c9f7;
+}
+
+.dotTeal {
+  right: -1.25rem;
+  top: 13rem;
+  width: 10rem;
+  height: 10rem;
+  background-color: var(--color-teal-soft);
+}
+
+.ringBottom {
+  left: -14rem;
+  top: 620px;
+  width: 480px;
+  height: 480px;
+  border: 1px solid #cdeaf2;
+}
+
+.dotSoft {
+  left: -7rem;
+  top: 720px;
+  width: 18rem;
+  height: 18rem;
+  background-color: var(--color-soft);
+}
+

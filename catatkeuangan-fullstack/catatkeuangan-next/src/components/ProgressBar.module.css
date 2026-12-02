@@ -1,0 +1,32 @@
+.track {
+  height: 0.625rem;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.trackSoft {
+  background-color: var(--color-soft);
+}
+
+.trackTealSoft {
+  background-color: var(--color-teal-soft);
+}
+
+.fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.2s ease;
+}
+
+.fillBrand {
+  background-color: var(--color-brand);
+}
+
+.fillBrandDark {
+  background-color: var(--color-brand-dark);
+}
+
+.fillTeal {
+  background-color: var(--color-teal);
+}
+

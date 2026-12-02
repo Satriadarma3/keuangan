@@ -1,0 +1,76 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid #efeafb;
+  padding: 0.75rem 0.5rem;
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.row:hover {
+  background-color: #f9f7ff;
+}
+
+.iconBox {
+  display: flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+}
+
+.iconIncome {
+  background-color: var(--color-teal-soft);
+  color: var(--color-teal);
+}
+
+.iconExpense {
+  background-color: var(--color-soft);
+  color: var(--color-brand-hover);
+}
+
+.info {
+  min-width: 0;
+  flex: 1;
+}
+
+.title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.meta {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.amount {
+  white-space: nowrap;
+  text-align: right;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.amountIncome {
+  color: var(--color-teal-text);
+}
+
+.amountExpense {
+  color: var(--color-ink);
+}
+

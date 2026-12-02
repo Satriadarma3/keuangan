@@ -1,0 +1,41 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  background-color: #ffffff;
+  padding: 1rem;
+}
+
+.iconBox {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+}
+
+.iconTeal {
+  background-color: var(--color-teal-soft);
+  color: var(--color-teal);
+}
+
+.iconBrand {
+  background-color: var(--color-soft);
+  color: var(--color-brand-hover);
+}
+
+.name {
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.balance {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
